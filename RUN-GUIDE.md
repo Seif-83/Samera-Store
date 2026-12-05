@@ -11,4 +11,4 @@ No install needed. It is a plain static site (HTML, CSS, JS).
 3. Test: double-click `index.html`, or run `node test.js` in the folder.
 4. Deploy to Vercel: drag the `samira-store` folder to vercel.com/new, or run `vercel` inside it. No build settings needed.
 
-Orders: the "Order on WhatsApp" button opens WhatsApp with the product, size and price filled in. The green icon, bottom right, opens a general chat.
+Click a product image or name to open its details on a separate page. The "Order on WhatsApp" button opens WhatsApp with the product, size and price filled in. The green icon, bottom right, opens a general chat.

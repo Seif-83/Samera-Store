@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Product details from Samira Maternity Wear.">
+    <title>Product Details | Samira Maternity Wear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap"
+    >
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav>
+      <div class="l">
+        <a href="index.html#shop">Shop</a>
+      </div>
+      <a class="brand-link" href="index.html" aria-label="Samira home">
+        <img src="images/logo.jpg" alt="Samira Maternity Wear">
+      </a>
+      <div class="r">
+        <a id="productWhatsApp" href="#">WhatsApp</a>
+      </div>
+    </nav>
+
+    <main class="product-page">
+      <a class="back-link" href="index.html#shop">&larr; Back to collection</a>
+      <section class="product-details" id="productContent" aria-live="polite">
+        <div class="product-page__image">
+          <img id="detailImage" alt="">
+        </div>
+        <div class="product-page__info">
+          <p class="product-page__eyebrow">Product details</p>
+          <h1 id="detailName"></h1>
+          <p class="product-page__description">
+            Soft, simple maternity wear designed for every stage of your journey.
+          </p>
+          <p id="detailColor"></p>
+          <p class="product-page__price" id="detailPrice"></p>
+          <label for="detailSize">Available sizes</label>
+          <select id="detailSize"></select>
+          <button class="btn" id="detailOrderBtn" type="button">Order on WhatsApp</button>
+        </div>
+      </section>
+      <p class="product-not-found" id="productNotFound" hidden>
+        This product could not be found.
+        <a href="index.html#shop">Return to the collection</a>
+      </p>
+    </main>
+
+    <footer>
+      <img src="images/logo.jpg" alt="Samira Maternity Wear">
+    </footer>
+
+    <script src="config.js" defer></script>
+    <script src="product.js" defer></script>
+  </body>
+</html>

@@ -9,37 +9,13 @@
   }
   window.__orderText = orderText; window.__waLink = waLink;
   var grid = document.getElementById("grid");
-  var productDialog = document.getElementById("productDialog");
-  var detailImage = document.getElementById("detailImage");
-  var detailName = document.getElementById("detailName");
-  var detailColor = document.getElementById("detailColor");
-  var detailPrice = document.getElementById("detailPrice");
-  var detailSize = document.getElementById("detailSize");
-  var selectedProduct = null;
-
-  function showProductDetails(p) {
-    selectedProduct = p;
-    detailImage.src = p.image;
-    detailImage.alt = p.name;
-    detailName.textContent = p.name;
-    detailColor.textContent = "Color: " + p.color;
-    detailPrice.textContent = S.currency + " " + p.price;
-    detailSize.replaceChildren();
-    p.sizes.forEach(function (size) {
-      var option = document.createElement("option");
-      option.value = size;
-      option.textContent = size;
-      detailSize.appendChild(option);
-    });
-    productDialog.showModal();
-  }
 
   S.products.forEach(function (p) {
     var card = document.createElement("div");
     card.className = "card";
-    var preview = document.createElement("button");
+    var preview = document.createElement("a");
     preview.className = "product-preview";
-    preview.type = "button";
+    preview.href = "product.html?id=" + encodeURIComponent(p.id);
     preview.setAttribute("aria-label", "View details for " + p.name);
 
     var imageWrap = document.createElement("div");
@@ -57,7 +33,6 @@
     preview.appendChild(imageWrap);
     preview.appendChild(name);
     preview.appendChild(price);
-    preview.addEventListener("click", function () { showProductDetails(p); });
     card.appendChild(preview);
 
     var sizeSelect = document.createElement("select");
@@ -93,12 +68,4 @@
   var hi = waLink("Hello, I have a question about your products.");
   document.getElementById("wafloat").href = hi;
   document.getElementById("wafoot").href = hi;
-  document.getElementById("closeDetails").onclick = function () { productDialog.close(); };
-  document.getElementById("detailOrderBtn").onclick = function () {
-    if (!selectedProduct) return;
-    window.open(waLink(orderText(selectedProduct, detailSize.value)), "_blank");
-  };
-  productDialog.addEventListener("click", function (event) {
-    if (event.target === productDialog) productDialog.close();
-  });
 })();

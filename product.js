@@ -24,6 +24,11 @@
   image.alt = product.name;
   document.getElementById("detailName").textContent = product.name;
   document.getElementById("detailColor").textContent = "Color: " + product.color;
+  document.querySelector(".product-page__description").textContent =
+    product.description || "Soft, comfortable maternity wear designed for every stage.";
+  document.querySelector(".product-page__eyebrow").textContent = "Product details";
+  document.querySelector('label[for="detailSize"]').textContent = "Size";
+  document.getElementById("detailOrderBtn").textContent = "Order on WhatsApp";
   document.getElementById("detailPrice").textContent = store.currency + " " + product.price;
 
   var sizeSelect = document.getElementById("detailSize");
@@ -36,7 +41,9 @@
 
   document.getElementById("detailOrderBtn").onclick = function () {
     var message = "Hello, I would like to order:\n" + product.name + " (" + product.color + ")" +
-      "\nSize: " + sizeSelect.value + "\nPrice: " + product.price + " " + store.currency;
+      "\nSize: " + sizeSelect.value +
+      "\nMy weight and pregnancy month: " +
+      "\nPrice: " + product.price + " " + store.currency;
     window.open(waLink(message), "_blank", "noopener,noreferrer");
   };
 })();

@@ -4,7 +4,9 @@
     return "https://wa.me/" + S.whatsappNumber + "?text=" + encodeURIComponent(text);
   }
   function orderText(p, size) {
-    return "Hello, I would like to order:\n" + p.name + " (" + p.color + ")\nSize: " + size +
+    return "Hello, I would like to order:\n" + p.name + " (" + p.color + ")" +
+      "\nSize: " + size +
+      "\nMy weight and pregnancy month: " +
       "\nPrice: " + p.price + " " + S.currency;
   }
   window.__orderText = orderText; window.__waLink = waLink;
